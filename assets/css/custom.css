@@ -710,3 +710,121 @@ p {
 .btn-cv:not(.btn-cv-outline):active {
   animation: none;
 }
+
+/* ---------- 2. Krovimo indikatoriai (dekoracija Paslaugose, tik CSS) ---------- */
+
+.loaders.section {
+  padding: 30px 0 10px;
+}
+
+.loader-text {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+}
+
+/* Pulsuojantys taškai */
+.loader-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+}
+
+.loader-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  animation: taskuPulsas 1.4s ease-in-out infinite;
+}
+
+.loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes taskuPulsas {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.35;
+    box-shadow: none;
+  }
+  40% {
+    transform: scale(1.15);
+    opacity: 1;
+    box-shadow: 0 0 12px var(--accent-color);
+  }
+}
+
+/* ---------- 3. Animuoti antraščių pseudo-elementai (be papildomo HTML) ---------- */
+
+/* ::before - pulsuojantis žalias taškas prieš mažąją antraštę (pvz. „ĮGŪDŽIAI") */
+.section-title h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  vertical-align: middle;
+  animation: antrastesTaskas 2s ease-in-out infinite;
+}
+
+@keyframes antrastesTaskas {
+  0%, 100% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 color-mix(in srgb, var(--accent-color), transparent 100%);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px var(--accent-color);
+  }
+}
+
+/* ::after - šablono statiška linija pakeista linija, per kurią bėga šviesos blyksnis */
+.section-title h2::after {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,
+      color-mix(in srgb, var(--accent-color), transparent 70%) 0%,
+      color-mix(in srgb, var(--accent-color), transparent 70%) 35%,
+      #ffffff 50%,
+      color-mix(in srgb, var(--accent-color), transparent 70%) 65%,
+      color-mix(in srgb, var(--accent-color), transparent 70%) 100%);
+  background-size: 250% 100%;
+  animation: linijosBlyksnis 2.5s linear infinite;
+}
+
+@keyframes linijosBlyksnis {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* ::after - mirksintis terminalo kursorius po didžiąja antrašte ir puslapių pavadinimais */
+.section-title div::after,
+.page-title .heading h1::after {
+  content: "_";
+  margin-left: 4px;
+  color: var(--accent-color);
+  animation: kursorius 1s steps(1) infinite;
+}
+
+@keyframes kursorius {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
