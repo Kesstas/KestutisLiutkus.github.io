@@ -648,3 +648,65 @@ p {
 #pricing .table thead th {
   border-bottom: 2px solid var(--accent-color);
 }
+
+/* =========================================
+   10 LD: Animacijos
+   ========================================= */
+
+/* ---------- 1 animacija: socialinių tinklų ikonų „šuolis" ---------- */
+
+/* 4 būsenos (0%, 30%, 60%, 100%), keičiamos 2 savybės: transform ir box-shadow */
+@keyframes ikonosSuolis {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  30% {
+    transform: translateY(-10px) scale(1.15);
+    box-shadow: 0 0 18px var(--accent-color);
+  }
+  60% {
+    transform: translateY(3px) scale(0.95);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent-color), transparent 40%);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-color), transparent 50%);
+  }
+}
+
+/* Užvedus pelę ikona pašoka (pagrindiniame puslapyje ir footeryje) */
+.hero .social-links a:hover,
+.footer .social-links a:hover {
+  animation: ikonosSuolis 0.6s ease-out forwards;
+}
+
+/* Pagrindiniame puslapyje ikona ant žalio fono tampa juoda, kad matytųsi */
+.hero .social-links a:hover {
+  color: var(--contrast-color);
+}
+
+/* ---------- 2 animacija: pulsuojantis pagrindinių mygtukų švytėjimas ---------- */
+
+@keyframes mygtukoPulsas {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-color), transparent 40%);
+  }
+  70% {
+    box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent-color), transparent 100%);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-color), transparent 100%);
+  }
+}
+
+/* Tik užpildytiems mygtukams („Susisiekime", „Užsakyti paslaugą"), kas 2 s */
+.btn-cv:not(.btn-cv-outline) {
+  animation: mygtukoPulsas 2s ease-out infinite;
+}
+
+/* Užvedus pelę pulsavimas sustoja, kad veiktų įprastas :hover efektas */
+.btn-cv:not(.btn-cv-outline):hover,
+.btn-cv:not(.btn-cv-outline):active {
+  animation: none;
+}
