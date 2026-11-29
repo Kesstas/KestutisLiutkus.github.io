@@ -828,3 +828,127 @@ p {
     opacity: 0;
   }
 }
+
+/* =========================================
+   10 LD papildoma: animuotas gradientinis fonas Paslaugose
+   ========================================= */
+
+/* Tamsus gradientas (juoda, tamsiai mėlyna, tamsiai violetinė), lėtai slenkantis įstrižai.
+   Žalios fone nėra, kad žali akcentai išsiskirtų */
+.services-page .main {
+  background: linear-gradient(135deg, #000000 0%, #081537 25%, #000000 50%, #1c0b33 75%, #000000 100%);
+  background-size: 300% 300%;
+  animation: paslauguFonas 18s ease-in-out infinite;
+}
+
+/* Sekcijos permatomos, kad gradientas matytųsi per visą puslapį */
+.services-page .main .section,
+.services-page .page-title {
+  background-color: transparent;
+}
+
+@keyframes paslauguFonas {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+/* =========================================
+   10 LD papildoma: animuotos CSS figūros Apie skiltyje
+   ========================================= */
+
+/* Sekcija tampa „rėmu" figūroms, o turinys lieka virš jų */
+.about.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.about .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* 1 figūra: žiedas su punktyrine kraštine, lėtai besisukantis */
+.about.section::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: 5%;
+  width: 180px;
+  height: 180px;
+  border: 3px dashed color-mix(in srgb, var(--accent-color), transparent 55%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: ziedoSukimas 25s linear infinite;
+}
+
+@keyframes ziedoSukimas {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 2 figūra: trikampis iš CSS kraštinių, lėtai plaukiojantis aukštyn ir žemyn */
+.about.section::after {
+  content: "";
+  position: absolute;
+  bottom: 60px;
+  left: 4%;
+  width: 0;
+  height: 0;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 78px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+  animation: trikampioPlaukimas 7s ease-in-out infinite;
+}
+
+@keyframes trikampioPlaukimas {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-25px) rotate(8deg);
+  }
+  66% {
+    transform: translateY(10px) rotate(-6deg);
+  }
+}
+
+/* 3 figūra: rombas (pasuktas kvadratas) apačioje dešinėje, lėtai didėjantis ir mažėjantis.
+   Abu sekcijos pseudo-elementai jau užimti, tad naudojamas konteinerio ::before */
+.about .container::before {
+  content: "";
+  position: absolute;
+  bottom: -45px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border: 3px solid color-mix(in srgb, var(--accent-color), transparent 50%);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: -1;
+  animation: rombasPulsas 5s ease-in-out infinite;
+}
+
+@keyframes rombasPulsas {
+  0%, 100% {
+    transform: rotate(45deg) scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.25);
+    opacity: 1;
+  }
+}
