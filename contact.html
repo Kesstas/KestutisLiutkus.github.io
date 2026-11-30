@@ -71,7 +71,7 @@
         <div class="container">
           <div class="row d-flex justify-content-center text-center">
             <div class="col-lg-8">
-              <h1>Contact</h1>
+              <h1>Kontaktai</h1>
             </div>
           </div>
         </div>
@@ -80,7 +80,7 @@
         <div class="container">
           <ol>
             <li><a href="index.html">Pagrindinis</a></li>
-            <li class="current">Contact</li>
+            <li class="current">Kontaktai</li>
           </ol>
         </div>
       </nav>
@@ -97,28 +97,28 @@
             <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
               <i class="icon bi bi-geo-alt flex-shrink-0"></i>
               <div>
-                <h3>Address</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
+                <h3>Vieta</h3>
+                <p>Vilnius, Lietuva</p>
               </div>
             </div>
           </div><!-- End Info Item -->
 
           <div class="col-md-6">
             <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="300">
-              <i class="icon bi bi-telephone flex-shrink-0"></i>
+              <i class="icon bi bi-github flex-shrink-0"></i>
               <div>
-                <h3>Call Me</h3>
-                <p>+1 5589 55488 55</p>
+                <h3>GitHub</h3>
+                <p><a href="https://github.com/KestutisLiutkus" target="_blank">github.com/KestutisLiutkus</a></p>
               </div>
             </div>
           </div><!-- End Info Item -->
 
           <div class="col-md-6">
             <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="400">
-              <i class="icon bi bi-envelope flex-shrink-0"></i>
+              <i class="icon bi bi-linkedin flex-shrink-0"></i>
               <div>
-                <h3>Email Us</h3>
-                <p>info@example.com</p>
+                <h3>LinkedIn</h3>
+                <p>Profilis netrukus</p>
               </div>
             </div>
           </div><!-- End Info Item -->
@@ -127,12 +127,11 @@
             <div class="info-item d-flex align-items-center" data-aos="fade-up" data-aos-delay="500">
               <i class="icon bi bi-share flex-shrink-0"></i>
               <div>
-                <h3>Social Profiles</h3>
+                <h3>Socialiniai tinklai</h3>
                 <div class="social-links">
                   <a href="#"><i class="bi bi-twitter-x"></i></a>
                   <a href="#"><i class="bi bi-facebook"></i></a>
                   <a href="#"><i class="bi bi-instagram"></i></a>
-                  <a href="#"><i class="bi bi-skype"></i></a>
                   <a href="#"><i class="bi bi-linkedin"></i></a>
                 </div>
               </div>
@@ -141,35 +140,72 @@
 
         </div>
 
-        <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="600">
+        <form id="kontaktuForma" class="php-email-form kontaktu-forma" novalidate data-aos="fade-up" data-aos-delay="600">
           <div class="row gy-4">
 
             <div class="col-md-6">
-              <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+              <input type="text" id="vardas" name="vardas" class="form-control" placeholder="Vardas" required>
             </div>
 
-            <div class="col-md-6 ">
-              <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+            <div class="col-md-6">
+              <input type="text" id="pavarde" name="pavarde" class="form-control" placeholder="Pavardė" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="email" id="elPastas" name="elPastas" class="form-control" placeholder="El. paštas" required>
+            </div>
+
+            <div class="col-md-6">
+              <input type="tel" id="telefonas" name="telefonas" class="form-control" placeholder="Telefono numeris" required>
             </div>
 
             <div class="col-md-12">
-              <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+              <input type="text" id="adresas" name="adresas" class="form-control" placeholder="Adresas" required>
             </div>
 
             <div class="col-md-12">
-              <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+              <h4 class="vertinimai-antraste">Įvertinkite nuo 1 iki 10</h4>
+            </div>
+
+            <div class="col-md-12 vertinimas">
+              <label for="klausimas1" class="form-label">1. Kaip vertinate svetainės dizainą?</label>
+              <div class="vertinimas-eilute">
+                <span class="vertinimas-riba">1</span>
+                <input type="range" id="klausimas1" name="klausimas1" class="form-range" min="1" max="10" step="1" value="5">
+                <span class="vertinimas-riba">10</span>
+                <output id="klausimas1Reiksme" class="vertinimas-reiksme" for="klausimas1">5</output>
+              </div>
+            </div>
+
+            <div class="col-md-12 vertinimas">
+              <label for="klausimas2" class="form-label">2. Kaip lengva rasti reikiamą informaciją?</label>
+              <div class="vertinimas-eilute">
+                <span class="vertinimas-riba">1</span>
+                <input type="range" id="klausimas2" name="klausimas2" class="form-range" min="1" max="10" step="1" value="5">
+                <span class="vertinimas-riba">10</span>
+                <output id="klausimas2Reiksme" class="vertinimas-reiksme" for="klausimas2">5</output>
+              </div>
+            </div>
+
+            <div class="col-md-12 vertinimas">
+              <label for="klausimas3" class="form-label">3. Kaip tikėtina, kad rekomenduotumėte mane kitiems?</label>
+              <div class="vertinimas-eilute">
+                <span class="vertinimas-riba">1</span>
+                <input type="range" id="klausimas3" name="klausimas3" class="form-range" min="1" max="10" step="1" value="5">
+                <span class="vertinimas-riba">10</span>
+                <output id="klausimas3Reiksme" class="vertinimas-reiksme" for="klausimas3">5</output>
+              </div>
             </div>
 
             <div class="col-md-12 text-center">
-              <div class="loading">Loading</div>
-              <div class="error-message"></div>
-              <div class="sent-message">Your message has been sent. Thank you!</div>
-
-              <button type="submit">Send Message</button>
+              <button type="submit" id="siustiMygtukas" disabled>Siųsti</button>
             </div>
 
           </div>
         </form><!-- End Contact Form -->
+
+        <!-- Čia JavaScript parodys formos duomenis ir vidurkį -->
+        <div id="formosRezultatai" class="formos-rezultatai" hidden></div>
 
       </div>
 
@@ -210,7 +246,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -222,6 +257,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

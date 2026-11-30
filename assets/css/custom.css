@@ -953,3 +953,106 @@ p {
     opacity: 1;
   }
 }
+
+/* =========================================
+   11 LD: Kontaktų forma
+   ========================================= */
+
+.kontaktu-forma {
+  background-color: var(--surface-color);
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+/* Telefono laukas turi tokį pat stilių kaip kiti (šablone jis neaprašytas) */
+.contact .php-email-form input[type=tel] {
+  color: var(--default-color);
+  background-color: color-mix(in srgb, var(--background-color), transparent 50%);
+  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
+  font-size: 14px;
+  padding: 10px 15px;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.contact .php-email-form input[type=tel]:focus {
+  border-color: var(--accent-color);
+}
+
+.contact .php-email-form input[type=tel]::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 70%);
+}
+
+/* Laukai su suapvalintais kampais */
+.kontaktu-forma .form-control {
+  border-radius: 8px !important;
+}
+
+/* Vertinimo klausimai su slankikliais */
+.vertinimai-antraste {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+}
+
+.vertinimas .form-label {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.vertinimas-eilute {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vertinimas-eilute .form-range {
+  flex: 1;
+  accent-color: var(--accent-color);
+}
+
+.vertinimas-riba {
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--default-color), transparent 50%);
+}
+
+.vertinimas-reiksme {
+  min-width: 38px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--contrast-color);
+  background-color: var(--accent-color);
+}
+
+/* Neaktyvus „Siųsti" mygtukas: pilkas, be animacijos, negalima spausti */
+.contact .php-email-form button[type=submit]:disabled {
+  background: color-mix(in srgb, var(--default-color), transparent 80%);
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Formos rezultatų blokas po forma */
+.formos-rezultatai {
+  margin-top: 30px;
+  padding: 25px 30px;
+  background-color: var(--surface-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.formos-rezultatai p {
+  margin-bottom: 6px;
+}
+
+.formos-rezultatai .rezultatu-vidurkis {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-color);
+}
