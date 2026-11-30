@@ -874,15 +874,16 @@ p {
   z-index: 1;
 }
 
-/* 1 figūra: žiedas su punktyrine kraštine, lėtai besisukantis */
+/* 1 figūra: žiedas su punktyrine kraštine, lėtai besisukantis.
+   Dalis jo išlenda už sekcijos kampo, kad nesiliestų su tekstu */
 .about.section::before {
   content: "";
   position: absolute;
-  top: 40px;
-  right: 5%;
-  width: 180px;
-  height: 180px;
-  border: 3px dashed color-mix(in srgb, var(--accent-color), transparent 55%);
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border: 3px dashed color-mix(in srgb, var(--accent-color), transparent 65%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
