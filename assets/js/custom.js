@@ -29,18 +29,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Papildoma: validacija
   const tikRaides = /^\p{L}+$/u;
-  const elPastoFormatas = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const elPastoFormatas = /^[A-Za-z0-9_%+-]+(?:\.[A-Za-z0-9_%+-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/;
   const telefonoFormatas = /^\+370 6\d{2} \d{5}$/;
 
   const taisykles = {
     vardas: (v) => {
       if (v === "") return "Įveskite vardą";
       if (!tikRaides.test(v)) return "Vardą gali sudaryti tik raidės";
+      if ([...v].length < 2) return "Vardą turi sudaryti bent 2 raidės";
       return "";
     },
     pavarde: (v) => {
       if (v === "") return "Įveskite pavardę";
       if (!tikRaides.test(v)) return "Pavardę gali sudaryti tik raidės";
+      if ([...v].length < 2) return "Pavardę turi sudaryti bent 2 raidės";
       return "";
     },
     elPastas: (v) => {
@@ -90,6 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const telefonas = document.getElementById("telefonas");
   telefonas.maxLength = 14;
 
+  const TELEFONO_PRADZIA = "+370 6";
+
   function formatuotiTelefona(reiksme) {
     let skaitmenys = reiksme.replace(/\D/g, "");
 
@@ -99,18 +103,34 @@ document.addEventListener("DOMContentLoaded", () => {
       skaitmenys = skaitmenys.slice(1);
     }
 
-    skaitmenys = skaitmenys.slice(0, 8);
-
     if (skaitmenys === "") {
       return "";
     }
 
-    let rezultatas = "+370 " + skaitmenys.slice(0, 3);
-    if (skaitmenys.length > 3) {
-      rezultatas += " " + skaitmenys.slice(3);
+    if (skaitmenys.startsWith("6")) {
+      skaitmenys = skaitmenys.slice(1);
+    }
+
+    skaitmenys = skaitmenys.slice(0, 7);
+
+    let rezultatas = TELEFONO_PRADZIA + skaitmenys.slice(0, 2);
+    if (skaitmenys.length > 2) {
+      rezultatas += " " + skaitmenys.slice(2);
     }
     return rezultatas;
   }
+
+  telefonas.addEventListener("focus", () => {
+    if (telefonas.value === "") {
+      telefonas.value = TELEFONO_PRADZIA;
+    }
+  });
+
+  telefonas.addEventListener("blur", () => {
+    if (telefonas.value === TELEFONO_PRADZIA) {
+      telefonas.value = "";
+    }
+  });
 
   telefonas.addEventListener("input", () => {
     telefonas.value = formatuotiTelefona(telefonas.value);
